@@ -48,3 +48,5 @@
 const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 const search=document.querySelector('#search'),kind=document.querySelector('#kind'),items=[...document.querySelectorAll('.publist li')];function filter(){const q=search.value.toLowerCase().trim();let count=0;items.forEach(li=>{const match=li.textContent.toLowerCase().includes(q)&&(kind.value==='all'||li.dataset.kind===kind.value);li.hidden=!match;if(match)count++});document.querySelector('#count').textContent=count+(q||kind.value!=='all'?' matching entries':' publication entries');document.querySelectorAll('.pubgroup').forEach(g=>g.hidden=kind.value!=='all'&&g.dataset.group!==kind.value)}search.addEventListener('input',filter);kind.addEventListener('change',filter);filter();document.querySelector('#year').textContent=new Date().getFullYear();
 </script></body></html>
+
+<!-- Trigger fresh GitHub Pages deployment -->
